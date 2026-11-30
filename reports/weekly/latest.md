@@ -1,34 +1,30 @@
-# Weekly project audit — 2026-11-23
+# Weekly project audit — 2026-11-30
 
-- **HEAD:** `3404c806e004fec94e103f8093065157af93ffbe`
-- **Baseline:** `3404c806e004fec94e103f8093065157af93ffbe`
+- **HEAD:** `6a22e16e2cd069e7188aa1d0395ecfbd2f988de3`
+- **Baseline:** `ef43665b506e33e54c4844fee5fb75a0cd88cc9f`
 - **AI provider:** `deterministic-only`
 - **Tests exit code:** `1`
 
 ## Week-over-week change summary
 
 ```text
-(no code changes)
+agent/agent.py                            | 148 ++++++++++++++++-
+ agent/managed_egress.py                   |  61 +++++++
+ agent/ru_block_history.py                 | 260 ++++++++++++++++++++++++++++++
+ panel/agent_client.py                     |  12 ++
+ panel/app.py                              |  38 +++++
+ panel/static/app.js                       |  23 +++
+ panel/templates/app.html                  |   3 +
+ tests/test_managed_egress_preservation.py |  40 +++++
+ tests/test_reality_port_firewall.py       | 120 ++++++++++++++
+ tests/test_ru_block_history.py            | 153 ++++++++++++++++++
+ 10 files changed, 851 insertions(+), 7 deletions(-)
 ```
 
 ## Automated tests
 
 ```text
-import Depends, FastAPI, HTTPException, Query, Request, status
-ModuleNotFoundError: No module named 'fastapi'
-
-
-======================================================================
-ERROR: test_agent_port_conflicts (unittest.loader._FailedTest.test_agent_port_conflicts)
-----------------------------------------------------------------------
-ImportError: Failed to import test module: test_agent_port_conflicts
-Traceback (most recent call last):
-  File "/usr/lib/python3.14/unittest/loader.py", line 426, in _find_test_path
-    module = self._get_module_from_name(name)
-  File "/usr/lib/python3.14/unittest/loader.py", line 367, in _get_module_from_name
-    __import__(name)
-    ~~~~~~~~~~^^^^^^
-  File "/home/runner/work/xray-reality-installer/xray-reality-installer/tests/test_agent_port_conflicts.py", line 9, in <module>
+ line 9, in <module>
     from fastapi import HTTPException
 ModuleNotFoundError: No module named 'fastapi'
 
@@ -77,7 +73,7 @@ Traceback (most recent call last):
     ~~~~~~~~~~^^^^^^
   File "/home/runner/work/xray-reality-installer/xray-reality-installer/tests/test_hysteria_hot_auth.py", line 9, in <module>
     from agent import agent
-  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 72, in <module>
+  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 73, in <module>
     from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
 ModuleNotFoundError: No module named 'fastapi'
 
@@ -111,7 +107,7 @@ Traceback (most recent call last):
     ~~~~~~~~~~^^^^^^
   File "/home/runner/work/xray-reality-installer/xray-reality-installer/tests/test_live_accuracy.py", line 3, in <module>
     from agent import agent
-  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 72, in <module>
+  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 73, in <module>
     from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
 ModuleNotFoundError: No module named 'fastapi'
 
@@ -211,8 +207,23 @@ Traceback (most recent call last):
     ~~~~~~~~~~^^^^^^
   File "/home/runner/work/xray-reality-installer/xray-reality-installer/tests/test_proxy_protocol_bridge.py", line 5, in <module>
     from agent import agent
-  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 72, in <module>
+  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 73, in <module>
     from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
+ModuleNotFoundError: No module named 'fastapi'
+
+
+======================================================================
+ERROR: test_reality_port_firewall (unittest.loader._FailedTest.test_reality_port_firewall)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_reality_port_firewall
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/unittest/loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.14/unittest/loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/runner/work/xray-reality-installer/xray-reality-installer/tests/test_reality_port_firewall.py", line 9, in <module>
+    from fastapi import HTTPException
 ModuleNotFoundError: No module named 'fastapi'
 
 
@@ -228,7 +239,7 @@ Traceback (most recent call last):
     ~~~~~~~~~~^^^^^^
   File "/home/runner/work/xray-reality-installer/xray-reality-installer/tests/test_session_security.py", line 8, in <module>
     from agent import agent
-  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 72, in <module>
+  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 73, in <module>
     from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
 ModuleNotFoundError: No module named 'fastapi'
 
@@ -245,7 +256,7 @@ Traceback (most recent call last):
     ~~~~~~~~~~^^^^^^
   File "/home/runner/work/xray-reality-installer/xray-reality-installer/tests/test_sni_endpoint_local_only.py", line 9, in <module>
     from agent import agent
-  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 72, in <module>
+  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 73, in <module>
     from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
 ModuleNotFoundError: No module named 'fastapi'
 
@@ -343,7 +354,7 @@ Traceback (most recent call last):
     ~~~~~~~~~~^^^^^^
   File "/home/runner/work/xray-reality-installer/xray-reality-installer/tests/test_upgrade_status.py", line 6, in <module>
     from agent import agent
-  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 72, in <module>
+  File "/home/runner/work/xray-reality-installer/xray-reality-installer/agent/agent.py", line 73, in <module>
     from fastapi import Depends, FastAPI, HTTPException, Query, Request, status
 ModuleNotFoundError: No module named 'fastapi'
 
@@ -383,9 +394,9 @@ ModuleNotFoundError: No module named 'pyotp'
 
 
 ----------------------------------------------------------------------
-Ran 37 tests in 0.004s
+Ran 49 tests in 0.080s
 
-FAILED (errors=23)
+FAILED (errors=24)
 ```
 
 ## AI review
