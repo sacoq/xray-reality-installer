@@ -1,24 +1,14 @@
-# Weekly project audit — 2026-11-30
+# Weekly project audit — 2026-12-07
 
-- **HEAD:** `6a22e16e2cd069e7188aa1d0395ecfbd2f988de3`
-- **Baseline:** `ef43665b506e33e54c4844fee5fb75a0cd88cc9f`
+- **HEAD:** `45a1e3d28f38935329a924ee8fbf036a96abe06b`
+- **Baseline:** `6a22e16e2cd069e7188aa1d0395ecfbd2f988de3`
 - **AI provider:** `deterministic-only`
 - **Tests exit code:** `1`
 
 ## Week-over-week change summary
 
 ```text
-agent/agent.py                            | 148 ++++++++++++++++-
- agent/managed_egress.py                   |  61 +++++++
- agent/ru_block_history.py                 | 260 ++++++++++++++++++++++++++++++
- panel/agent_client.py                     |  12 ++
- panel/app.py                              |  38 +++++
- panel/static/app.js                       |  23 +++
- panel/templates/app.html                  |   3 +
- tests/test_managed_egress_preservation.py |  40 +++++
- tests/test_reality_port_firewall.py       | 120 ++++++++++++++
- tests/test_ru_block_history.py            | 153 ++++++++++++++++++
- 10 files changed, 851 insertions(+), 7 deletions(-)
+(no code changes)
 ```
 
 ## Automated tests
@@ -394,7 +384,7 @@ ModuleNotFoundError: No module named 'pyotp'
 
 
 ----------------------------------------------------------------------
-Ran 49 tests in 0.080s
+Ran 49 tests in 0.054s
 
 FAILED (errors=24)
 ```
